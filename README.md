@@ -16,6 +16,8 @@
   <a href="README.zh.md"><b>🇨🇳 中文说明</b></a>
 </p>
 
+<p align="center">⭐ <b>Like this? Star on GitHub!</b></p>
+
 </div>
 
 ---

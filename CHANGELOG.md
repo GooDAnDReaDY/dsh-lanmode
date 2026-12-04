@@ -1,4 +1,68 @@
+## [0.8.62] - 2026-12-04
+
+### Added
+- Added compact GitHub Star CTA banner in `README.md`, `README.ru.md`, and `README.zh.md` (#504).
+- Added `⭐ Star on GitHub` (`starRepo`) link alongside diagnostic footer in `src/client/06-card-body-3.js` while keeping `npm pack` under the 512 KiB budget (#506).
+
+## 0.8.60
+
+## 0.8.61
+
+- Fix(security): UPnP discovery больше не подставляет шлюз 192.168.1.1 при неудачном определении сети — возвращается `null`, вызывающий код обязан обработать отсутствие (Fixes: #502).
+- Fix(security): политика пустого allowlist зафиксирована и одинакова для `allowed()` и `resolveClientRole()` — пустой список означает «allowlist не настроен», непустой fail-closed; правило описано в DESIGN (Fixes: #501).
+
+- **Dependency Audit & Package Manager Specification (#497)**:
+  - Specified `"packageManager": "pnpm@11.21.0"` and added `"audit": "pnpm audit --prod"` script in `package.json`.
+  - Added dependency audit step (`corepack enable && pnpm audit --prod`) to CI workflow in `.gitea/workflows/ci.yml`.
+  - Documented production dependency vulnerability check in `index.md` commands matrix and `AGENTS.md`.
+
+## 0.8.59
+
+- **Preflight Zero-FAIL & Catch Cleanup (#494)**:
+  - Eliminated all 21 empty `catch` blocks across the codebase.
+  - `authManager.sweepDisabled` and `shim.js` / `mobileNavSource()` load errors now log diagnostic warnings via `ctx.logger.warn` with deduplication.
+  - Firewall and lifecycle shutdown errors are logged properly; non-critical callbacks and fire-and-forget push dispatches are explicit.
+  - Added empty catch detection rule into `npm run check:static` to prevent regressions.
+- **Client CSS Semantic Color Compliance (#496)**:
+  - Removed 5 hardcoded color fallbacks in `src/client/` (`#ffffff`, `rgba(0,0,0,0.45)`, `rgba(0,0,0,0.6)`, `#0a84ff`), migrating completely to semantic theme variables (`--dsw-alias-bg-mask-1`, `--dsw-alias-bg-layer-1`, `--dsw-alias-brand-primary`).
+  - Replaced hardcoded `boxShadow: '0 12px 32px rgba(0,0,0,0.5)'` in QR modal with theme-aware `color-mix(in srgb, var(--dsw-alias-label-primary) 50%, transparent)`.
+  - Rebuilt `lib/client.js` and added hardcoded color linting rule into `npm run check:static`. Preflight color warnings reduced to 0.
+
+## 0.8.58
+
+- **Ban Persistence & Disk Sync (#493)**:
+  - Wire `writeBanFile` into bridge lifecycle via `persistBans` and `state.banFile`, ensuring IP bans issued via `/dsh-lanmode/bans` or manual API calls are persisted to disk atomically.
+  - Added synchronized `.bak` file writing and graceful degradation: if disk write fails, `persistenceDegraded = true` is set and warning is logged, allowing memory ban to remain active without crashing the bridge.
+  - Ban state is automatically restored across service restarts from the persisted ban file.
+- **Core Lifecycle & Export Wiring (#495)**:
+  - Wired `ensurePortAllowed` from `lib/firewall.js` into direct bridge startup lifecycle in `lib/listener-lifecycle.js`.
+  - Wired `resolveBrowserAuthSecret` into `lib/index.js` to ensure proper browser auth secret resolution in state.
+  - Wired `setupSocketKeepAlive` into `lib/bridge-ws.js` on both client and upstream WebSocket sockets.
+  - Removed dead exports `resetClientPartsCache` and `getPartsReadCount` following client bundle migration.
+
+## 0.8.57
+
+- **Bugfix (Mobile Navigation)**: Fixed classic script injection in `tapIndex` by importing and executing `mobileNavSource()` instead of reading raw ES module file, resolving `SyntaxError: Unexpected token 'export'` and restoring mobile gestures and navigation in browsers (#491).
+
+## 0.8.56
+
+- Migrated client UI from fragmented `lib/client-parts/` (11 files, 120 KB) to unified client bundle in `lib/client.js` built from `src/client/` via `scripts/build-client.js` (#485).
+- Removed raw client parts script injection in `<head>` from `tapIndex`, eliminating `window.__DSH_LANMODE_PARTS` pollution.
+- Completely removed `lib/client-parts/` from distribution.
+
+## 0.8.55
+
+- Decomposed monolithic `lib/bridge.js` and `lib/bridge-local.js` into modular pipeline under `lib/bridge/` (#484).
+- Added TUI settings section and CLI `/lan` slash commands (`/lan status`, `/lan qr`, `/lan pin`) for headless terminal administration (#487).
+- Enforced <= 450 LOC ceiling across all server-side modules in `lib/`.
+
 # Changelog
+
+## 0.8.54
+
+### Performance & Architecture Improvements
+- **Issue #483**: Cached assembled `clientPartsScript` in memory. Eliminates 11 synchronous disk I/O operations (`readdirSync` and 10x `readFileSync`) on every HTTP request hitting `tapIndex`. Added `resetClientPartsCache()` for test isolation.
+- **Issue #486**: Introduced `resolveConfigSnapshot()` immutable resolver in `lib/config-validator.js`. Returns a frozen snapshot of all derived network, ACL, and authentication rules. Updated `updateLiveState()` to consume the immutable snapshot and expose `state.getSnapshot()`.
 
 ## 0.8.53
 

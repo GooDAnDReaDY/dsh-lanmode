@@ -15,6 +15,8 @@
   <a href="README.zh.md"><b>🇨🇳 中文说明</b></a>
 </p>
 
+<p align="center">⭐ <b>喜欢这个插件？请点亮 Star！</b></p>
+
 </div>
 
 ---
