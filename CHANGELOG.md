@@ -1,4 +1,17 @@
+## 0.8.65 (2026-12-14)
+
+- Fix: серверные модули больше не глотают ошибки через `void err`; добавлен `lib/best-effort.js` с `noteSuppressed(label, err, logger)` (debug через logger/console).
+- Fix: браузерные фрагменты (shim, mobile-nav, login-page) используют локальный `noteSuppressed` вместо `void err`.
+- Test: `test/suppressions.test.mjs` запрещает `void err`/пустые catch в `lib` (кроме сгенерированного `client.js`) и требует helper в браузерных фрагментах.
+
 ## [0.8.62] - 2026-12-04
+## 0.8.64 (2026-12-12)
+
+- Fix:  теперь покрывает предрелизы 0.3 явно (`>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0`). Прежний диапазон не включал `0.3.0-rc.1` по правилам semver для prerelease, из-за чего загрузчик dsh 0.3.0-rc.1 отсекал бандл.
+
+## 0.8.63 (2026-12-12)
+
+- Compat: диапазоны совместимости с ядром расширены до `>=0.2.1-rc.2 <0.4.0-0`, пиры `@deepseek-ai/dsh-*` — `>=0.3.0-alpha.1 <0.4.0-0`. Проверено установкой в чистый профиль dsh 0.3.0-alpha.1.
 
 ### Added
 - Added compact GitHub Star CTA banner in `README.md`, `README.ru.md`, and `README.zh.md` (#504).
