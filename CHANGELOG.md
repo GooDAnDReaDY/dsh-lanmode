@@ -1,3 +1,7 @@
+## 0.8.66 (2026-12-19)
+
+- Hygiene (#513): replaced 72 silent error-suppression sites in client source/bundle with debug logging.
+
 ## 0.8.65 (2026-12-14)
 
 - Fix: серверные модули больше не глотают ошибки через `void err`; добавлен `lib/best-effort.js` с `noteSuppressed(label, err, logger)` (debug через logger/console).
