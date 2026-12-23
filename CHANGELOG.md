@@ -1,3 +1,8 @@
+## 0.8.67 (2026-12-22)
+
+### Security
+- Fix ReDoS on long User-Agent space runs.
+
 ## 0.8.66 (2026-12-19)
 
 - Hygiene (#513): replaced 72 silent error-suppression sites in client source/bundle with debug logging.
