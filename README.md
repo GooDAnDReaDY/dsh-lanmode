@@ -44,6 +44,13 @@
 
 ---
 
+## Requirements
+
+- DeepSeek Harness `0.2.1-rc.2` or newer; supported host range: `>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0` (tested with `0.4.0-rc.1`).
+- Node.js `22` or newer.
+
+---
+
 ## 📦 Installation
 
 ```bash

@@ -1,3 +1,19 @@
+## [0.8.69] - 2026-12-27
+
+### Compatibility
+- DSH 0.4.0-rc.1: extended `engines.dsh` and `@deepseek-ai/dsh-host-webserver` peer range with `>=0.4.0-rc.1 <0.5.0-0` so DSH no longer skips the bundle as incompatible (#520).
+- Verified UI settings slot `plugins.row.config` (`@goodandready/dsh-lanmode#dsh-lanmode`); legacy `settings.plugin.item` remains fallback for DSH 0.2/0.3.
+- Client optional core services (`layout`, `connection`, `settings`, `configForms`) are resolved through `ctx.get(...)` so Cordis 4.3 no longer emits strict-inject access errors; rebuilt `lib/client.js`.
+- Row configuration page (`view: 'page'`) now starts with expanded state so lazy data (updater status, devices, tunnel, telemetry) loads immediately on DSH 0.4.
+
+### Fixed
+- Plugin updater now honors `DSH_HOME` when `DSH_PROFILE_DIR` is unset and disables automatic updates when an explicit profile directory conflicts with the selected profile name (#515).
+- Replaced 30 comment-only `catch` blocks in server helpers with debug logging via `noteSuppressed`, clearing the preflight AST gate without changing control flow.
+
+### Tests
+- Added semver compatibility regression tests for DSH 0.2/0.3/0.4 ranges and UI slot registration.
+- Added updater profile target tests for `DSH_HOME`, named profiles, explicit directories, empty home, and name/directory conflicts.
+
 ## [0.8.68] - 2026-12-24
 
 ### Added
